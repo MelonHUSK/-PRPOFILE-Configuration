@@ -86,6 +86,31 @@ function connect-rvr {
 }
 
 
+# Remember the last directory across sessions.
+# The prompt saves $PWD to a file whenever it changes; `cdlast` jumps to the
+# directory the previous session was in. It is read once here, at startup,
+# because this session's first prompt overwrites the file with its own folder.
+$LastDirFile = Join-Path $env:LOCALAPPDATA 'pwsh-lastdir.txt'
+$LastSessionDir = if (Test-Path $LastDirFile) { (Get-Content $LastDirFile -Raw).Trim() }
+
+$OriginalPrompt = $function:prompt
+$global:LastSavedDir = $null
+function prompt {
+    $here = $ExecutionContext.SessionState.Path.CurrentFileSystemLocation.Path
+    if ($here -and $here -ne $global:LastSavedDir) {
+        try { [IO.File]::WriteAllText($LastDirFile, $here); $global:LastSavedDir = $here } catch {}
+    }
+    & $OriginalPrompt
+}
+
+function cdlast {
+    if ($LastSessionDir -and (Test-Path $LastSessionDir)) {
+        Set-Location $LastSessionDir
+    } else {
+        Write-Warning "No saved directory from a previous session."
+    }
+}
+
 function cdd { Set-Location ([Environment]::GetFolderPath('Desktop')) }
 
 function cdcodebase { 
