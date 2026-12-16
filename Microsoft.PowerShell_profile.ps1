@@ -85,6 +85,15 @@ function connect-rvr {
     ssh rover@$ip
 }
 
+# SSH into the Raspberry Pi
+function sshpi {
+    $ip = $ProfileSecrets.PiIp
+    if (-not $ip) {
+        Write-Error "PiIp not set. Add it to secrets.psd1 next to your profile (see secrets.example.psd1)."
+        return
+    }
+    ssh "alarm@$ip" @args
+}
 
 # Remember the last directory across sessions.
 # The prompt saves $PWD to a file whenever it changes; `cdlast` jumps to the
