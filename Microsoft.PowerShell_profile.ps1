@@ -92,7 +92,7 @@ function connect-pi {
         Write-Error "PiIp not set. Add it to secrets.psd1 next to your profile (see secrets.example.psd1)."
         return
     }
-    ssh "alarm@$ip" @args
+    ssh pi
 }
 
 # Remember the last directory across sessions.
