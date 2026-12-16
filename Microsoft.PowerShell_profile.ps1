@@ -86,7 +86,7 @@ function connect-rvr {
 }
 
 # SSH into the Raspberry Pi
-function sshpi {
+function connect-pi {
     $ip = $ProfileSecrets.PiIp
     if (-not $ip) {
         Write-Error "PiIp not set. Add it to secrets.psd1 next to your profile (see secrets.example.psd1)."
