@@ -2,4 +2,5 @@
 # This is a template, do NOT put real secrets here.
 @{
     RoverVmIp = '0.0.0.0'
+    PiIp      = '0.0.0.0'
 }
